@@ -27,3 +27,6 @@ mlruns/
 # Système
 .DS_Store
 .env
+
+#FiftyOne
+.venv-fiftyone/
