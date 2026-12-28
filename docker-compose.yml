@@ -4,9 +4,11 @@ services:
     volumes:
       - .:/app                # code monté en direct (édition à chaud)
       - ./data:/app/data       # dossier de données local, jamais commité
+      - "${FRAMES_DIR:-./data/frames}:/data/images:ro"
     ports:
       - "8888:8888"            # JupyterLab
       - "6006:6006"            # TensorBoard, au besoin
+      - "5151:5151"
     environment:
       - PYTHONUNBUFFERED=1
     command: >
